@@ -3,7 +3,7 @@ set -euo pipefail
 
 VERSION="2026.12.19"
 BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.19.tar.gz"
-BUNDLE_SHA256="d5bff23fd6abdbeed632caa2fce16c59ddd09f5a69ca11ca6d155fd017063d30"
+BUNDLE_SHA256="92341e8d57f0166b23ed2fc885bf153ae06723d1d598a15fe0eed4aacfc8e39a"
 KEYS_URL="https://bitcadia.github.io/fleet/authorized_keys.txt"
 SIGNING_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer"
 ACCESS_POLICY="anonymous-ssh"
@@ -65,12 +65,23 @@ fi
 
 export MISE_CEILING_PATHS="$INSTALL_DIR"
 mise trust "$INSTALL_DIR/fleet/mise.toml" >/dev/null 2>&1 || true
-mise install -C "$INSTALL_DIR/fleet" bun http:devtunnel
-
-exec mise exec -C "$INSTALL_DIR/fleet" -- bun "$INSTALL_DIR/fleet/onboard.ts" \
-  --mode ssh \
-  --access "$ACCESS_POLICY" \
-  --keys-url "$KEYS_URL" \
-  --keys-signing-key "$SIGNING_PUBKEY" \
-  --keys-interval-hours "$SYNC_INTERVAL_HOURS" \
-  "$@"
+if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "x86_64" ]; then
+  echo "Note: pingdotgg/t3code does not publish a native macOS x64 t3 host binary; skipping mise t3 install." >&2
+  mise install -C "$INSTALL_DIR/fleet" bun http:devtunnel
+  exec mise exec -C "$INSTALL_DIR/fleet" bun http:devtunnel -- bun "$INSTALL_DIR/fleet/onboard.ts" \
+    --mode ssh \
+    --access "$ACCESS_POLICY" \
+    --keys-url "$KEYS_URL" \
+    --keys-signing-key "$SIGNING_PUBKEY" \
+    --keys-interval-hours "$SYNC_INTERVAL_HOURS" \
+    "$@"
+else
+  mise install -C "$INSTALL_DIR/fleet" bun http:devtunnel github:pingdotgg/t3code
+  exec mise exec -C "$INSTALL_DIR/fleet" -- bun "$INSTALL_DIR/fleet/onboard.ts" \
+    --mode ssh \
+    --access "$ACCESS_POLICY" \
+    --keys-url "$KEYS_URL" \
+    --keys-signing-key "$SIGNING_PUBKEY" \
+    --keys-interval-hours "$SYNC_INTERVAL_HOURS" \
+    "$@"
+fi

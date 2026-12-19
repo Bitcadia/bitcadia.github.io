@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 
 $Version = '2026.12.19'
 $BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.19.zip'
-$ExpectedSha256 = 'f63aeb9813f86507b6d03e593d37a528213c189395a8ab57e359fd4dc3843a18'
+$ExpectedSha256 = '3933f80eda26f872dd25e6f36cf2a90a4a306df68abd8585f2d5cc5c80ff77ef'
 $KeysUrl = 'https://bitcadia.github.io/fleet/authorized_keys.txt'
 $SigningPubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer'
 $AccessPolicy = 'anonymous-ssh'
@@ -53,7 +53,7 @@ try {
 
     $env:MISE_CEILING_PATHS = $InstallDir
     & mise trust (Join-Path $InstallDir 'fleet\mise.toml') | Out-Null
-    & mise install -C (Join-Path $InstallDir 'fleet') bun http:devtunnel
+    & mise install -C (Join-Path $InstallDir 'fleet') bun http:devtunnel github:pingdotgg/t3code
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
     $OnboardScript = Join-Path $InstallDir 'fleet\onboard.ts'
