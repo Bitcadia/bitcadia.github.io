@@ -16,15 +16,15 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.21)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.21.1)</h1>
   <p>Enrolls this machine as an SSH-only Microsoft Dev Tunnel host with offline-signed, scoped SSH key rotation every 24 hours.</p>
 
   <div class="meta">
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>30f2b1e29d0a941bd3d30726957d4cf7dc0b92f5fa172db7c5c09194327e2035</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>a0229bf1b767213b53cae20cb6a5ec503f3a3b44e87a6d5aafa66f0014556a05</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>693580972deaa1af9eb2eb1db787632513d07a95f89ab3a505daae672c3e0b53</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>9c9098316daee83d8a11e8e49c6f251fcc7a002fab83665164398568b837a85e</code>
   </div>
 
   <h2>macOS &amp; Linux</h2>
@@ -37,6 +37,7 @@
     <strong>What this installs &amp; touches:</strong>
     <ul>
       <li>Installs the fleet bundle in <code>~/.local/share/nibiru-fleet</code> (or <code>%LOCALAPPDATA%\nibiru-fleet</code>), installs <code>bun</code>, <code>devtunnel</code>, and <code>t3</code> via <code>mise</code> and starts the T3 Code background daemon.</li>
+      <li>Enables and verifies SSH before changing tunnels or keys. On macOS, Remote Login allows network SSH access and stays enabled after uninstall. If approval is needed, onboarding opens Sharing settings and resumes when SSH responds.</li>
       <li>Tests the default T3 provider in an empty temporary project. This may use provider credits. If needed, installs OpenCode via <code>mise</code>, enables it in T3, and tests a free model. Only a verified reply unlocks the 24-hour pairing code.</li>
       <li>To use a specific OpenCode model instead, sign in locally with <code>opencode auth login</code> and append <code>--opencode-model provider/model</code> to the enrollment command.</li>
       <li>Manages <em>only</em> the delimited <code># BEGIN nibiru-fleet-managed</code> … <code># END nibiru-fleet-managed</code> block in <code>authorized_keys</code>; your own keys are never modified.</li>
