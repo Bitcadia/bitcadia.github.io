@@ -8,9 +8,13 @@
     :root { color-scheme: dark; }
     body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.25rem; background: #0d1117; color: #e6edf3; line-height: 1.55; }
     h1, h2 { color: #fff; }
-    pre { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.9rem; }
+    .command { display: flex; align-items: center; gap: 0.75rem; background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 0.65rem 0.75rem 0.65rem 1rem; }
+    pre { flex: 1; min-width: 0; margin: 0; overflow-x: auto; font-size: 0.9rem; }
+    button { background: #21262d; border: 1px solid #484f58; border-radius: 6px; padding: 0.5rem 0.75rem; min-width: 5rem; color: inherit; font-weight: 600; cursor: pointer; }
+    button:hover { background: #30363d; }
+    button:focus-visible { outline: 2px solid #58a6ff; outline-offset: 2px; }
     code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .meta { background: #161b22; border-left: 3px solid #58a6ff; padding: 0.85rem 1rem; border-radius: 6px; margin: 1.25rem 0; }
+    .meta { background: #161b22; border-left: 3px solid #58a6ff; padding: 0.85rem 1rem; border-radius: 6px; margin: 1.25rem 0; overflow-wrap: anywhere; }
     .warn { background: #261c0f; border-left: 3px solid #d29922; padding: 0.85rem 1rem; border-radius: 6px; margin: 1.25rem 0; }
     a { color: #58a6ff; }
   </style>
@@ -27,11 +31,18 @@
     <strong>Bundle SHA-256 (zip):</strong> <code>e0e8387504f52fc09b6f27e7778d308efb083e69d3b97599834ab1741eb22035</code>
   </div>
 
+  <p>Replace <code>my-machine</code> or <code>my-pc</code> with your machine label before running the command.</p>
   <h2>macOS &amp; Linux</h2>
-  <pre><code>bash -c &quot;$(curl -fsSL https://bitcadia.github.io/fleet/install.sh)&quot; -- --label my-machine</code></pre>
+  <div class="command">
+    <pre><code>bash -c &quot;$(curl -fsSL https://bitcadia.github.io/fleet/install.sh)&quot; -- --label my-machine</code></pre>
+    <button type="button" aria-label="Copy macOS or Linux install command" hidden><span aria-live="polite">Copy</span></button>
+  </div>
 
   <h2>Windows (PowerShell)</h2>
-  <pre><code>$s = Join-Path $env:TEMP &quot;nibiru-install.ps1&quot;; irm https://bitcadia.github.io/fleet/install.ps1 -OutFile $s; powershell -NoProfile -ExecutionPolicy Bypass -File $s --label my-pc</code></pre>
+  <div class="command">
+    <pre><code>$s = Join-Path $env:TEMP &quot;nibiru-install.ps1&quot;; irm https://bitcadia.github.io/fleet/install.ps1 -OutFile $s; powershell -NoProfile -ExecutionPolicy Bypass -File $s --label my-pc</code></pre>
+    <button type="button" aria-label="Copy Windows install command" hidden><span aria-live="polite">Copy</span></button>
+  </div>
 
   <div class="warn">
     <strong>What this installs &amp; touches:</strong>
@@ -49,8 +60,35 @@
   <h2>Immediate Local Uninstall &amp; Key Revocation</h2>
   <p>Removes the background service and deletes only the Nibiru-managed SSH key block immediately:</p>
   <p><strong>macOS / Linux:</strong></p>
-  <pre><code>mise exec -C ~/.local/share/nibiru-fleet/fleet -- bun ~/.local/share/nibiru-fleet/fleet/service.ts uninstall --remove-keys</code></pre>
+  <div class="command">
+    <pre><code>mise exec -C ~/.local/share/nibiru-fleet/fleet -- bun ~/.local/share/nibiru-fleet/fleet/service.ts uninstall --remove-keys</code></pre>
+    <button type="button" aria-label="Copy macOS or Linux uninstall command" hidden><span aria-live="polite">Copy</span></button>
+  </div>
   <p><strong>Windows (PowerShell):</strong></p>
-  <pre><code>mise exec -C &quot;$env:LOCALAPPDATA\nibiru-fleet\fleet&quot; '--' bun &quot;$env:LOCALAPPDATA\nibiru-fleet\fleet\service.ts&quot; uninstall --remove-keys</code></pre>
+  <div class="command">
+    <pre><code>mise exec -C &quot;$env:LOCALAPPDATA\nibiru-fleet\fleet&quot; '--' bun &quot;$env:LOCALAPPDATA\nibiru-fleet\fleet\service.ts&quot; uninstall --remove-keys</code></pre>
+    <button type="button" aria-label="Copy Windows uninstall command" hidden><span aria-live="polite">Copy</span></button>
+  </div>
+
+  <script>
+    for (const block of document.querySelectorAll(".command")) {
+      const code = block.querySelector("code");
+      const button = block.querySelector("button");
+      const status = button.querySelector("span");
+      let reset;
+      button.hidden = false;
+      button.addEventListener("click", async () => {
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          status.textContent = "Copied!";
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          status.textContent = "Copy manually";
+        }
+        reset = setTimeout(() => { status.textContent = "Copy"; }, 2500);
+      });
+    }
+  </script>
 </body>
 </html>
