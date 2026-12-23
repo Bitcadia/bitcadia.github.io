@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.23.4)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.23.5)</h1>
   <p>Enrolls this machine as an SSH-only Microsoft Dev Tunnel host with offline-signed, scoped SSH key rotation every 24 hours.</p>
   <p>Other accounts need access to the Azure DevOps repository <code>bitcadia/Nibiru-Tools/Nibiru-Tools</code> and an authorized SSH key. Existing hosts: rerun the installer with the same label to replace anonymous access.</p>
 
@@ -28,8 +28,8 @@
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>a90cb680c563cbded636e1c522de06e060a79dd56f29b8e4779d55efdb9caeef</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>5e09a8261a2bcdfa0eaad56d69c7eb658634d78b3bd119d18d6dd4ee44ca54fd</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>f87cae8cba85a92dcd1ddaed9f06d5476e118e7995614f09c38d9049f2b75dbe</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>cdbd60f7683e706b4aa9970b3c23165e3c570a76577daedbc8e552d7366d2d7b</code>
   </div>
 
   <p>Replace <code>my-machine</code> or <code>my-pc</code> with your machine label before running the command.</p>
@@ -38,7 +38,7 @@
     <pre><code>bash -c &quot;$(curl -fsSL https://bitcadia.github.io/fleet/install.sh)&quot; -- --label my-machine</code></pre>
     <button type="button" aria-label="Copy macOS or Linux install command" hidden><span aria-live="polite">Copy</span></button>
   </div>
-  <p>On macOS, Fleet uses a device code automatically if sign-in is needed. If Keychain access is blocked, macOS may prompt once for your local keychain password. On Linux over SSH, append <code>--device-code</code> to sign in from another browser.</p>
+  <p>On macOS, Fleet falls back to a device code if the cached sign-in is missing or blocked. Only if Dev Tunnels still needs Keychain access may macOS prompt once for your local keychain password. On Linux over SSH, append <code>--device-code</code> to sign in from another browser.</p>
   <p>On a Mac without a desktop session, Fleet runs in the local user's background session and keeps T3 on loopback.</p>
   <p>Mac enrollment saves a 24-hour host-only token in owner-only <code>host.json</code> so the service can start without a Keychain prompt. Renewal uses the owner's cached sign-in. If it is unavailable, rerun enrollment to reconnect after expiry. Uninstall removes the saved token.</p>
 
