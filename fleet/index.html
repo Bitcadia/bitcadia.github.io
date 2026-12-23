@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.23.1)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.23.2)</h1>
   <p>Enrolls this machine as an SSH-only Microsoft Dev Tunnel host with offline-signed, scoped SSH key rotation every 24 hours.</p>
   <p>Other accounts need access to the Azure DevOps repository <code>bitcadia/Nibiru-Tools/Nibiru-Tools</code> and an authorized SSH key. Existing hosts: rerun the installer with the same label to replace anonymous access.</p>
 
@@ -28,8 +28,8 @@
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>207f6675ebc68734ee78c1f53bee775d0db55b0f370e3e542796dff05acb4e23</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>2f7370bf6707d5861d41093a2a8a7c987f68bb44f6231809c3368040c0b1245d</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>f9fa9119ce12b5d607d5939db97ed198c89c9b9da02f2bc781fe9e9dc3aee5a3</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>c25bc565bcc519b82f85d3456c492ae4ebf6c4d60bbb7f590f9401870aabc8aa</code>
   </div>
 
   <p>Replace <code>my-machine</code> or <code>my-pc</code> with your machine label before running the command.</p>
@@ -38,6 +38,7 @@
     <pre><code>bash -c &quot;$(curl -fsSL https://bitcadia.github.io/fleet/install.sh)&quot; -- --label my-machine</code></pre>
     <button type="button" aria-label="Copy macOS or Linux install command" hidden><span aria-live="polite">Copy</span></button>
   </div>
+  <p>Installing over SSH? Append <code>--device-code</code> to sign in from another browser. On a Mac without a desktop session, Fleet runs in the local user's background session and keeps T3 on loopback.</p>
 
   <h2>Windows (PowerShell)</h2>
   <div class="command">
