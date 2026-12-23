@@ -1,12 +1,12 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$Version = '2026.12.22.3'
-$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.22.3.zip'
-$ExpectedSha256 = 'e0e8387504f52fc09b6f27e7778d308efb083e69d3b97599834ab1741eb22035'
+$Version = '2026.12.23.1'
+$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.23.1.zip'
+$ExpectedSha256 = '2f7370bf6707d5861d41093a2a8a7c987f68bb44f6231809c3368040c0b1245d'
 $KeysUrl = 'https://bitcadia.github.io/fleet/authorized_keys.txt'
 $SigningPubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer'
-$AccessPolicy = 'anonymous-ssh'
+$AccessPolicy = 'repo:bitcadia/Nibiru-Tools/Nibiru-Tools'
 $SyncIntervalHours = '24'
 $InstallDir = if ($env:NIBIRU_FLEET_HOME) { $env:NIBIRU_FLEET_HOME } else { Join-Path $env:LOCALAPPDATA 'nibiru-fleet' }
 $InstallDir = $InstallDir.TrimEnd('\', '/')
