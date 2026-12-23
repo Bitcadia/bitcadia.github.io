@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.23.5)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.23.6)</h1>
   <p>Enrolls this machine as an SSH-only Microsoft Dev Tunnel host with offline-signed, scoped SSH key rotation every 24 hours.</p>
   <p>Other accounts need access to the Azure DevOps repository <code>bitcadia/Nibiru-Tools/Nibiru-Tools</code> and an authorized SSH key. Existing hosts: rerun the installer with the same label to replace anonymous access.</p>
 
@@ -28,14 +28,14 @@
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>f87cae8cba85a92dcd1ddaed9f06d5476e118e7995614f09c38d9049f2b75dbe</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>cdbd60f7683e706b4aa9970b3c23165e3c570a76577daedbc8e552d7366d2d7b</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>56bffe9ac95403c6335e4be1659cc74005ffd5a0572063d6e0645e8e0049ce7a</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>04c89b203ed2230ec684c8bcbe7eb2c9de6aaae16a3563f22bd39698a1e50cc3</code>
   </div>
 
-  <p>Replace <code>my-machine</code> or <code>my-pc</code> with your machine label before running the command.</p>
+  <p>Fleet uses the saved label or, on first enrollment, the hostname. If two machines share a name, append <code>--label</code> followed by a unique label for this machine. Reusing a label can reconfigure another machine's tunnel.</p>
   <h2>macOS &amp; Linux</h2>
   <div class="command">
-    <pre><code>bash -c &quot;$(curl -fsSL https://bitcadia.github.io/fleet/install.sh)&quot; -- --label my-machine</code></pre>
+    <pre><code>bash -c &quot;$(curl -fsSL https://bitcadia.github.io/fleet/install.sh)&quot; --</code></pre>
     <button type="button" aria-label="Copy macOS or Linux install command" hidden><span aria-live="polite">Copy</span></button>
   </div>
   <p>On macOS, Fleet falls back to a device code if the cached sign-in is missing or blocked. Only if Dev Tunnels still needs Keychain access may macOS prompt once for your local keychain password. On Linux over SSH, append <code>--device-code</code> to sign in from another browser.</p>
@@ -44,7 +44,7 @@
 
   <h2>Windows (PowerShell)</h2>
   <div class="command">
-    <pre><code>$s = Join-Path $env:TEMP &quot;nibiru-install.ps1&quot;; irm https://bitcadia.github.io/fleet/install.ps1 -OutFile $s; powershell -NoProfile -ExecutionPolicy Bypass -File $s --label my-pc</code></pre>
+    <pre><code>$s = Join-Path $env:TEMP &quot;nibiru-install.ps1&quot;; irm https://bitcadia.github.io/fleet/install.ps1 -OutFile $s; powershell -NoProfile -ExecutionPolicy Bypass -File $s</code></pre>
     <button type="button" aria-label="Copy Windows install command" hidden><span aria-live="polite">Copy</span></button>
   </div>
 
