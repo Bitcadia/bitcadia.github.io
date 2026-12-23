@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$Version = '2026.12.23.2'
-$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.23.2.zip'
-$ExpectedSha256 = 'c25bc565bcc519b82f85d3456c492ae4ebf6c4d60bbb7f590f9401870aabc8aa'
+$Version = '2026.12.23.3'
+$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.23.3.zip'
+$ExpectedSha256 = '90a0b41ea959dd946947a4e791f8797c1a6424d837f58e500e8bb0695334ad98'
 $KeysUrl = 'https://bitcadia.github.io/fleet/authorized_keys.txt'
 $SigningPubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer'
 $AccessPolicy = 'repo:bitcadia/Nibiru-Tools/Nibiru-Tools'

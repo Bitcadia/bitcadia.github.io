@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.23.2)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.23.3)</h1>
   <p>Enrolls this machine as an SSH-only Microsoft Dev Tunnel host with offline-signed, scoped SSH key rotation every 24 hours.</p>
   <p>Other accounts need access to the Azure DevOps repository <code>bitcadia/Nibiru-Tools/Nibiru-Tools</code> and an authorized SSH key. Existing hosts: rerun the installer with the same label to replace anonymous access.</p>
 
@@ -28,8 +28,8 @@
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>f9fa9119ce12b5d607d5939db97ed198c89c9b9da02f2bc781fe9e9dc3aee5a3</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>c25bc565bcc519b82f85d3456c492ae4ebf6c4d60bbb7f590f9401870aabc8aa</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>ade66e3758610ba4531ec2d7efa2916927ac323a2bbae0207f0a9530fe82e6fd</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>90a0b41ea959dd946947a4e791f8797c1a6424d837f58e500e8bb0695334ad98</code>
   </div>
 
   <p>Replace <code>my-machine</code> or <code>my-pc</code> with your machine label before running the command.</p>
@@ -39,6 +39,7 @@
     <button type="button" aria-label="Copy macOS or Linux install command" hidden><span aria-live="polite">Copy</span></button>
   </div>
   <p>Installing over SSH? Append <code>--device-code</code> to sign in from another browser. On a Mac without a desktop session, Fleet runs in the local user's background session and keeps T3 on loopback.</p>
+  <p>Mac enrollment saves a 24-hour host-only token in owner-only <code>host.json</code> so the service can start without a Keychain prompt. Renewal uses the owner's cached sign-in. If it is unavailable, rerun enrollment to reconnect after expiry. Uninstall removes the saved token.</p>
 
   <h2>Windows (PowerShell)</h2>
   <div class="command">
