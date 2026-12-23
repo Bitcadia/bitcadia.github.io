@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="2026.12.23.3"
-BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.23.3.tar.gz"
-BUNDLE_SHA256="ade66e3758610ba4531ec2d7efa2916927ac323a2bbae0207f0a9530fe82e6fd"
+VERSION="2026.12.23.4"
+BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.23.4.tar.gz"
+BUNDLE_SHA256="a90cb680c563cbded636e1c522de06e060a79dd56f29b8e4779d55efdb9caeef"
 KEYS_URL="https://bitcadia.github.io/fleet/authorized_keys.txt"
 SIGNING_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer"
 ACCESS_POLICY="repo:bitcadia/Nibiru-Tools/Nibiru-Tools"
