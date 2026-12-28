@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="2026.12.28.3929"
-BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3929.tar.gz"
-BUNDLE_SHA256="777e9143942e4107d57ea471fdfe6fcf9a6d41a27ae7cc80fb7ad94ff07d8a6c"
+VERSION="2026.12.28.3930"
+BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3930.tar.gz"
+BUNDLE_SHA256="cb936dd9428ad54a71f18b92ac2a422d454359c87e8476179c377274155b9985"
 KEYS_URL="https://bitcadia.github.io/fleet/authorized_keys.txt"
 SIGNING_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer"
 ACCESS_POLICY="repo:bitcadia/Nibiru-Tools/Nibiru-Tools"
@@ -70,7 +70,7 @@ if [ "$(uname -s)" = "Darwin" ] && [ "$(uname -m)" = "x86_64" ]; then
   mise install -C "$INSTALL_DIR/fleet" bun http:devtunnel
   exec mise exec -C "$INSTALL_DIR/fleet" bun http:devtunnel -- bun "$INSTALL_DIR/fleet/onboard.ts" \
     --mode ssh \
-    --access "$ACCESS_POLICY" \
+    --default-access "$ACCESS_POLICY" \
     --keys-url "$KEYS_URL" \
     --keys-signing-key "$SIGNING_PUBKEY" \
     --keys-interval-hours "$SYNC_INTERVAL_HOURS" \
@@ -79,7 +79,7 @@ else
   mise install -C "$INSTALL_DIR/fleet" bun http:devtunnel github:pingdotgg/t3code
   exec mise exec -C "$INSTALL_DIR/fleet" -- bun "$INSTALL_DIR/fleet/onboard.ts" \
     --mode ssh \
-    --access "$ACCESS_POLICY" \
+    --default-access "$ACCESS_POLICY" \
     --keys-url "$KEYS_URL" \
     --keys-signing-key "$SIGNING_PUBKEY" \
     --keys-interval-hours "$SYNC_INTERVAL_HOURS" \

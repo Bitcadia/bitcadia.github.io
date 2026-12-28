@@ -20,16 +20,17 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.28.3929)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.28.3930)</h1>
   <p>Enrolls this machine as an SSH-only Microsoft Dev Tunnel host with offline-signed, scoped SSH key rotation every 24 hours.</p>
   <p>Members of the Azure DevOps repository <code>bitcadia/Nibiru-Tools/Nibiru-Tools</code> can inspect tunnel status and connect to the SSH port. SSH still requires an authorized key. Existing hosts: rerun the installer with the same label to replace token or anonymous access.</p>
+  
 
   <div class="meta">
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>777e9143942e4107d57ea471fdfe6fcf9a6d41a27ae7cc80fb7ad94ff07d8a6c</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>0dbdd4d0398654aa847b6a2c3b8562867da802fc22996dbbc31d265f6b624c9d</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>cb936dd9428ad54a71f18b92ac2a422d454359c87e8476179c377274155b9985</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>9f0de2738898573c4c0076a59d62e818848e7e7a1464ebf685030d58ed14326c</code>
   </div>
 
   <p>Fleet uses the saved label or, on first enrollment, the hostname. If two machines share a name, append <code>--label</code> followed by a unique label for this machine. Reusing a label can reconfigure another machine's tunnel.</p>

@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$Version = '2026.12.28.3929'
-$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3929.zip'
-$ExpectedSha256 = '0dbdd4d0398654aa847b6a2c3b8562867da802fc22996dbbc31d265f6b624c9d'
+$Version = '2026.12.28.3930'
+$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3930.zip'
+$ExpectedSha256 = '9f0de2738898573c4c0076a59d62e818848e7e7a1464ebf685030d58ed14326c'
 $KeysUrl = 'https://bitcadia.github.io/fleet/authorized_keys.txt'
 $SigningPubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer'
 $AccessPolicy = 'repo:bitcadia/Nibiru-Tools/Nibiru-Tools'
@@ -59,7 +59,7 @@ try {
     $OnboardScript = Join-Path $InstallDir 'fleet\onboard.ts'
     & mise exec -C (Join-Path $InstallDir 'fleet') '--' bun $OnboardScript `
         --mode ssh `
-        --access $AccessPolicy `
+        --default-access $AccessPolicy `
         --keys-url $KeysUrl `
         --keys-signing-key $SigningPubKey `
         --keys-interval-hours $SyncIntervalHours `
