@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="2026.12.28.3930"
-BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3930.tar.gz"
-BUNDLE_SHA256="cb936dd9428ad54a71f18b92ac2a422d454359c87e8476179c377274155b9985"
+VERSION="2026.12.28.3932"
+BUNDLE_URL="https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3932.tar.gz"
+BUNDLE_SHA256="7ef98f63eff6c72fcf9997661ce0a41e6e1909b651a6b8ee66623fd20e98b783"
 KEYS_URL="https://bitcadia.github.io/fleet/authorized_keys.txt"
 SIGNING_PUBKEY="ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer"
-ACCESS_POLICY="repo:bitcadia/Nibiru-Tools/Nibiru-Tools"
+ACCESS_POLICY="org:Bitcadia"
 SYNC_INTERVAL_HOURS="24"
 INSTALL_DIR="${NIBIRU_FLEET_HOME:-$HOME/.local/share/nibiru-fleet}"
 INSTALL_DIR="${INSTALL_DIR%/}"
@@ -41,10 +41,22 @@ TMP_DIR="$(mktemp -d)"
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
+for arg in "$@"; do
+  case "$arg" in
+    --test-access|--test-access=*) echo "This installer only supports GitHub enrollment." >&2; exit 1 ;;
+  esac
+done
+
 ARCHIVE="$TMP_DIR/nibiru-fleet.tar.gz"
 echo "Downloading Nibiru Fleet $VERSION..."
-curl -fsSL "$BUNDLE_URL" -o "$ARCHIVE"
+curl -fsSL --connect-timeout 10 --max-time 60 "$BUNDLE_URL" -o "$ARCHIVE"
 verify_sha256 "$ARCHIVE" "$BUNDLE_SHA256"
+
+echo "Fleet uses GitHub for Dev Tunnels. If prompted, enter your private device code at https://github.com/login/device."
+if [ -f "$INSTALL_DIR/fleet/mise.toml" ]; then
+  tar -xzf "$ARCHIVE" -C "$TMP_DIR"
+  MISE_CEILING_PATHS="$INSTALL_DIR" mise exec -C "$INSTALL_DIR/fleet" bun -- bun "$TMP_DIR/fleet/onboard.ts" --check-enrollment --default-access "$ACCESS_POLICY" "$@"
+fi
 
 mkdir -p "$(dirname "$INSTALL_DIR")"
 STAGE_DIR="$INSTALL_DIR.next.$$"

@@ -1,12 +1,12 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-$Version = '2026.12.28.3930'
-$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3930.zip'
-$ExpectedSha256 = '9f0de2738898573c4c0076a59d62e818848e7e7a1464ebf685030d58ed14326c'
+$Version = '2026.12.28.3932'
+$BundleUrl = 'https://bitcadia.github.io/fleet/nibiru-fleet-2026.12.28.3932.zip'
+$ExpectedSha256 = '0a810b57e7b4e47d58068e9fdcba728d76681aa0f267742eb86d93ee05c89f4a'
 $KeysUrl = 'https://bitcadia.github.io/fleet/authorized_keys.txt'
 $SigningPubKey = 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBG8cs6M/10z+Mg7uknIfvbUzb+WM8g0aX/MgCSM61Wk nibiru-fleet-signer'
-$AccessPolicy = 'repo:bitcadia/Nibiru-Tools/Nibiru-Tools'
+$AccessPolicy = 'org:Bitcadia'
 $SyncIntervalHours = '24'
 $InstallDir = if ($env:NIBIRU_FLEET_HOME) { $env:NIBIRU_FLEET_HOME } else { Join-Path $env:LOCALAPPDATA 'nibiru-fleet' }
 $InstallDir = $InstallDir.TrimEnd('\', '/')
@@ -20,6 +20,8 @@ $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("nibiru-fleet-" + [Syste
 New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
 
 try {
+    if ($args -match '^--test-access(=|$)') { throw 'This installer only supports GitHub enrollment.' }
+    Write-Host "Fleet uses GitHub for Dev Tunnels. If prompted, enter your private device code at https://github.com/login/device."
     $Archive = Join-Path $TempDir 'nibiru-fleet.zip'
     Write-Host "Downloading Nibiru Fleet $Version..."
     Invoke-WebRequest -UseBasicParsing -Uri $BundleUrl -OutFile $Archive
@@ -36,6 +38,15 @@ try {
         Remove-Item -Path $StageDir -Recurse -Force
     }
     Expand-Archive -Path $Archive -DestinationPath $StageDir -Force
+
+    if (Test-Path (Join-Path $InstallDir 'fleet\mise.toml')) {
+        $env:MISE_CEILING_PATHS = $InstallDir
+        & mise exec -C (Join-Path $InstallDir 'fleet') bun '--' bun (Join-Path $StageDir 'fleet\onboard.ts') --check-enrollment --default-access $AccessPolicy @args
+        if ($LASTEXITCODE -ne 0) {
+            Remove-Item -Path $StageDir -Recurse -Force
+            throw 'Enrollment check failed. Existing installation unchanged.'
+        }
+    }
 
     # Stop any existing service so open handles in $InstallDir do not block replacement
     Stop-ScheduledTask -TaskName 'NibiruFleetHost' -ErrorAction SilentlyContinue
