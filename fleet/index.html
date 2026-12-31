@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  <h1>Nibiru Fleet Onboarding (2026.12.28.3932)</h1>
+  <h1>Nibiru Fleet Onboarding (2026.12.31.3945)</h1>
   <p>Fleet uses GitHub sign-in for Dev Tunnels. All current and future members of <strong>Bitcadia</strong> can inspect the tunnel and connect to every tunnel port. Only SSH is exposed by default. SSH still requires an authorized key, and T3 requires pairing.</p>
   <p>An organization admin must install the <a href="https://github.com/apps/dev-tunnels">Dev Tunnels GitHub app</a> with read access to members. Fleet won't automatically migrate hosts using a different sign-in policy.</p>
   <h2>Sign in with GitHub</h2>
@@ -34,8 +34,8 @@
     <strong>Pinned Offline Key-Signing Authority:</strong><br />
     <code>SHA256:ojUDOum0UF9CT6oBd8/tBAygojC4XJdSUjoMkJyXHtY</code><br />
     <strong>Key Manifest:</strong> <a href="https://bitcadia.github.io/fleet/authorized_keys.txt">https://bitcadia.github.io/fleet/authorized_keys.txt</a> (+ <code>.sig</code>)<br />
-    <strong>Bundle SHA-256 (tar.gz):</strong> <code>7ef98f63eff6c72fcf9997661ce0a41e6e1909b651a6b8ee66623fd20e98b783</code><br />
-    <strong>Bundle SHA-256 (zip):</strong> <code>0a810b57e7b4e47d58068e9fdcba728d76681aa0f267742eb86d93ee05c89f4a</code>
+    <strong>Bundle SHA-256 (tar.gz):</strong> <code>9b0053070f0969dc27c95bd60f731cbc9dae40043e37f6ca83e0c584e4b191b1</code><br />
+    <strong>Bundle SHA-256 (zip):</strong> <code>df9d23b53bdfcb1662fb1b7e471d946e1b13729d8de78be41098f8cd9a554730</code>
   </div>
 
   <p>Fleet uses the saved label or, on first enrollment, the hostname. If two machines share a name, append <code>--label</code> followed by a unique label for this machine.</p>
@@ -66,6 +66,10 @@
       <li>On Windows, standard (non-Administrator) accounts are recommended. Administrator accounts require an elevated shell and <code>--allow-windows-admin</code>.</li>
     </ul>
   </div>
+
+  <h2>Controller auto-reconnect</h2>
+  <p>On the connecting computer, use the updated Fleet controller and run the handoff printed by onboarding. The <code>forward</code> command starts a per-user Bun worker through Windows Task Scheduler, macOS launchd, or Linux/WSL systemd. It retries SSH after disconnects and needs an unlocked SSH key and Dev Tunnels sign-in. Without systemd, Linux/WSL uses a one-time forward.</p>
+  <p>For an existing peer, rerun <code>bun fleet/fleet.ts forward LABEL</code> on the controller. Add <code>--remove</code> to stop auto-reconnect. Installing the host alone does not change your controller.</p>
 
   <h2>Immediate Local Uninstall &amp; Key Revocation</h2>
   <p>Removes the background service and deletes only the Nibiru-managed SSH key block immediately:</p>
